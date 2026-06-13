@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twitter</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="edit-container">
+      <h2>Edit Your Post</h2>
+      <p>Post id :<%= post.id %></p>
+      <p>Post username : @<%= post.username %></p>
+      <form method="post" action="/posts/<%= post.id %>?_method=PATCH">
+        <!-- we use the method override so lets require it in index.js and then our req will be send -->
+        <textarea rows="5" cols="30" name="content">
+<%= post.content %></textarea
+        >
+        <!-- we give the text area name cause the backend will then not know that we send a conetent -->
+        <br />
+        <button id="submitBtn">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>

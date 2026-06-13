@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twitter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>Twitter Posts</h1>
+
+ <div class="post-container">
+  <% for(post of posts){ %>
+    <div class="post">
+      <h3 class="user">@<%= post.username %>
+      </h3>
+      <hr>
+      <h4 class="content">
+        <%= post.content %>
+      </h4>
+      <hr>
+      <div class="card-links">
+      <a href="http://localhost:8080/posts/<%= post.id %>">Show post in details</a> &nbsp;
+      <a href="http://localhost:8080/posts/<%= post.id %>/edit">Edit Post</a>
+      </div>
+
+      <form method="post" action="/posts/<%= post.id %>?_method=Delete">
+        <button class="deleteBtn">Delete Post</button>
+      </form>
+
+    </div>
+    <% } %>
+    </div>
+     <span><a href="http://localhost:8080/posts/new">Create new Post</a></span> 
+  
+ </body>
+</html>
